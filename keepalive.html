@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>…</title>
+  <style>body { visibility: hidden; height: 0; }</style>
+</head>
+<body>
+  <div id="ka"></div>
+  <script>
+    // Minimal keep-alive: fetch the SW endpoint every 20 s
+    // so the SW stays awake and can re-notify the main page.
+    setInterval(async () => {
+      try { await fetch("/keepalive"); } catch (e) {}
+    }, 20000);
+
+    // On mobile, this is the page the user "Adds to Home Screen."
+    // It stays in the task-switcher even after the browser closes,
+    // giving the SW a foothold to wake the main page.
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistration().then((reg) => {
+        if (reg) {
+          reg.active.postMessage({ type: "sw-heartbeat", ts: Date.now() });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
