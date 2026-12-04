@@ -15,7 +15,7 @@ fs.mkdirSync(STORE, { recursive: true });
 // ── HTTP: long-poll fallback ──
 const server = http.createServer((req, res) => {
   if (req.url === "/poll") {
-    res.writeHead(2000, { "Content-Type": "application/json" });
+    res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ status: "ok", t: Date.now() }));
     return;
   }
