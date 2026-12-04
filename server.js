@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (req.url === "/health") {
-    res.writeHead(2000, { "Content-Type": "text/plain" });
+    res.writeHead(200, { "Content-Type": "text/plain" });
     res.end("alive");
     return;
   }
