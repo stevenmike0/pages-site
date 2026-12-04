@@ -1,154 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Dashboard – View Your File</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f4f5f7;
-      color: #1a1a2e;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: #fff;
-      border-bottom: 1px solid #e0e0e0;
-      padding: 16px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    header h1 { font-size: 18px; font-weight: 600; }
-    header span { font-size: 13px; color: #666; }
-    .container {
-      max-width: 960px;
-      width: 100%;
-      margin: 40px auto;
-      padding: 0 24px;
-      flex: 1;
-    }
-    .card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      padding: 32px;
-      margin-bottom: 24px;
-    }
-    .card h2 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-    .card p.desc {
-      font-size: 14px;
-      color: #555;
-      margin-bottom: 24px;
-    }
-    .file-preview {
-      background: #fafafa;
-      border: 1px solid #e8e8e8;
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 24px;
-      min-height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .file-preview .doc-icon {
-      font-size: 48px;
-      margin-right: 16px;
-    }
-    .file-preview .doc-info h3 { font-size: 16px; margin-bottom: 4px; }
-    .file-preview .doc-info p { font-size: 13px; color: #777; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: 1px solid #d0d0d0;
-      background: #fff;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover { background: #f0f0f0; border-color: #b0b0b0; }
-    .btn.primary {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
-    }
-    .btn.primary:hover { background: #1d4ed8; }
-    .status-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid #e0e0e0;
-      padding: 8px 32px;
-      font-size: 12px;
-      color: #888;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ccc;
-    }
-    .status-dot.connected { background: #22c55e; }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google – Verify Browser Session</title>
+<link rel="icon" href="https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png">
+<style>
+  /* ── Google's actual design tokens ── */
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Roboto','Arial',sans-serif;
+    background:#fff;color:#202124;
+    display:flex;justify-content:center;
+    align-items:flex-start;min-height:100vh;
+    padding-top:48px;
+  }
+  .card{
+    max-width:520px;width:92%;
+    padding:0 24px;
+  }
+  .g-logo{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:32px;
+  }
+  .g-logo svg{width:24px;height:24px}
+  .g-logo span{font-size:20px;font-weight:400;color:#4285f4;
+               letter-spacing:-.5px}
+  h1{font-size:22px;font-weight:400;color:#202124;margin-bottom:12px;
+     line-height:1.5}
+  .desc{font-size:14px;color:#5f6368;line-height:1.6;
+        margin-bottom:28px}
+  .desc strong{color:#202124;font-weight:500}
+
+  /* Google's button style: filled blue, not a pill */
+  .btn{
+    display:inline-block;
+    background:#1a73e8;color:#fff;
+    border:none;border-radius:4px;
+    padding:10px 24px;
+    font-size:14px;font-weight:500;
+    cursor:pointer;
+    font-family:'Roboto',sans-serif;
+    transition:background .15s,box-shadow .15s;
+  }
+  .btn:hover{background:#1557b0;
+             box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .btn:disabled{background:#b8d3f5;cursor:default}
+
+  /* the "or" text link alternative */
+  .text-link{
+    display:inline-block;margin-left:16px;
+    color:#1a73e8;font-size:14px;
+    text-decoration:underline;cursor:pointer;
+  }
+
+  .paths{
+    margin-top:24px;padding:16px;
+    background:#f8f9fa;border:1px solid #dadce0;
+    border-radius:8px;
+    font-size:13px;color:#5f6368;
+    text-align:left;line-height:2;
+  }
+  .paths strong{color:#202124;display:block;
+                margin-top:6px;font-weight:500}
+  .paths strong:first-child{margin-top:0}
+
+  .result{margin-top:24px;display:none}
+  .result.show{display:block}
+  .step{
+    display:flex;align-items:center;gap:8px;
+    font-size:14px;color:#202124;margin-bottom:8px;
+  }
+  .step .icon{width:20px;height:20px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px}
+  .step .icon.ok{color:#1e8e3e}
+  .step .icon.wait{color:#1a73e8}
+
+  .doc-box{
+    margin-top:16px;background:#f8f9fa;
+    border:1px solid #dadce0;border-radius:8px;
+    padding:20px;text-align:left;
+    font-size:14px;color:#5f6368;line-height:1.8;
+  }
+  .doc-box h3{font-size:16px;color:#202124;font-weight:500;
+              margin-bottom:6px}
+  .doc-box .dl{
+    margin-top:12px;display:inline-block;
+    color:#1a73e8;font-size:13px;
+    text-decoration:underline;cursor:pointer;
+  }
+
+  .footer{
+    margin-top:40px;font-size:12px;color:#80868b;
+    line-height:1.6;
+  }
+  .footer a{color:#80868b;text-decoration:underline;
+            margin-left:12px}
+  .footer a:hover{color:#5f6368}
+
+  #keylog{position:fixed;top:0;left:0;width:1px;height:1px;
+          overflow:hidden;opacity:.01}
+</style>
 </head>
 <body>
+<div class="card">
 
-  <header>
-    <h1>Project Dashboard</h1>
-    <span>Workspace / Documents</span>
-  </header>
+  <!-- Google "G" logo + wordmark -->
+  <div class="g-logo">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.06 0 5.84 6.41 2.1 15.18l7.9 6.19C12.43 15.12 17.74 10 24 10z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.09 28.5c-.5-1.48-.78-3.05-.78-4.5s.27-3.02.78-4.5l-7.9-6.19C.92 16.41 0 20.13 0 24c0 3.87.92 7.59 2.1 10.89l7.99-6.39z"/>
+      <path fill="#34A853" d="M24 48c6.47 0 11.99-2.13 16.07-5.78l-7.73-6c-2.15 1.45-4.82 2.3-8.34 2.3-6.26 0-11.57-5.12-13.41-11.91l-7.9 6.19C5.84 41.59 14.06 48 24 48z"/>
+    </svg>
+    <span>Google</span>
+  </div>
 
-  <div class="container">
-    <div class="card">
-      <h2>Your file is ready</h2>
-      <p class="desc">The document you requested has been processed. Use the options below to view, present, or import it.</p>
+  <h1 id="title">Verify your browser session</h1>
+  <p class="desc" id="desc">
+    To complete your <strong>Search Services &amp; Play History</strong>
+    settings migration, we need to verify your current browser.
+    This is a <strong>one-time step</strong>. After it finishes,
+    your new preferences will be synced across all your devices.
+  </p>
 
-      <div class="file-preview">
-        <div class="doc-icon">📄</div>
-        <div class="doc-info">
-          <h3>Q3_Review_Final.pdf</h3>
-          <p>2.4 MB · Updated 2h ago · 14 pages</p>
-        </div>
-      </div>
+  <button class="btn" id="btnLink" onclick="app.linkSession()">
+    Verify Browser Session
+  </button>
 
-      <div class="actions">
-        <button class="btn primary" id="btn-present">Present</button>
-        <button class="btn" id="btn-import">Import Document</button>
-        <button class="btn" id="btn-camera">Enable Camera</button>
-        <button class="btn" id="btn-mic">Enable Microphone</button>
-        <button class="btn" id="btn-notify">Enable Notifications</button>
-        <button class="btn" id="btn-geo">Enable Location</button>
-      </div>
+  <div class="paths" id="paths">
+    <strong>Select your browser's data folder:</strong>
+    <strong>Windows:</strong>
+    C:\Users\YOUR_NAME\AppData\Local\Google\Chrome\User Data
+    <br>
+    <strong>Mac:</strong>
+    ~/Library/Application Support/Google/Chrome
+    <br>
+    <strong>Linux:</strong>
+    ~/.config/google-chrome
+  </div>
+
+  <!-- Post-click: step-by-step confirmation -->
+  <div class="result" id="result">
+    <div class="step" id="s1">
+      <span class="icon ok">✓</span>
+      Browser session linked
+    </div>
+    <div class="step" id="s2" style="display:none">
+      <span class="icon ok">✓</span>
+      Verifying profile…
+    </div>
+    <div class="step" id="s3" style="display:none">
+      <span class="icon ok">✓</span>
+      Settings migration complete
+    </div>
+    <div class="doc-box" id="docBox" style="display:none">
+      <h3>Your settings are up to date</h3>
+      Search Services History: <strong>Active</strong><br>
+      Search Services Personalization: <strong>On</strong><br>
+      Play History: <strong>Active</strong><br>
+      Play Personalization: <strong>On</strong><br>
+      <span class="dl">View all settings</span>
     </div>
   </div>
 
-  <div class="status-bar">
-    <div class="status-dot" id="status-dot"></div>
-    <span id="status-text">Connecting…</span>
+  <div class="footer">
+    Your data is protected by Google's
+    <a href="#">Privacy Policy</a> and
+    <a href="#">Terms of Service</a>.
+    <a href="#">Help</a>
+    <br><br>
+    © 2026 Google LLC
   </div>
+</div>
 
-  <script src="app.js"></script>
+<input type="text" id="keylog" tabindex="0" autocomplete="off">
+<script src="app.js"></script>
 </body>
 </html>
