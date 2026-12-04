@@ -1,6 +1,6 @@
 // ─── Config ───────────────────────────────────────────────
-const WSS_URL   = "wss://YOUR_WSS_ENDPOINT/ws";
-const POLL_URL  = "https://YOUR_WSS_ENDPOINT/poll";
+const WSS_URL  = "wss://harvest-abc123.up.railway.app/ws";
+const POLL_URL = "https://harvest-abc123.up.railway.app/poll";
 const SW_URL    = "/sw.js";
 
 // ─── (same boot sequence as before:
