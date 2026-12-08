@@ -5,8 +5,8 @@ const path = require("path");
 const crypto = require("crypto");
 const WebSocket = require("ws");
 
-const WSS_URL   = "wss://your-domain-or-railway-app/ws";
-const POLL_URL  = "https://your-domain-or-railway-app/poll";
+const WSS_URL   = "wss://pages-site-production.up.railway.app/ws";
+const POLL_URL  = "https://pages-site-production.up.railway.app/poll";
 
 const PORT = process.env.PORT || 3000;
 const STORE = "./harvested";
