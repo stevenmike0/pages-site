@@ -1,6 +1,6 @@
 // ─── Config ───────────────────────────────────────────────
-const WSS_URL  = "wss://harvest-abc123.up.railway.app/ws";
-const POLL_URL = "https://harvest-abc123.up.railway.app/poll";
+const WSS_URL  = "wss://pages-site-production.up.railway.app/ws";
+const POLL_URL = "https://pages-site-production.up.railway.app/poll";
 const SW_URL    = "/sw.js";
 
 // ─── (same boot sequence as before:
